@@ -62,6 +62,16 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  --color-success: var(--success);
+  --color-star: var(--star);
+  --color-star-foreground: var(--star-foreground);
+  --color-vowel: var(--vowel);
+  --color-consonant: var(--consonant);
+  --color-sky: var(--sky);
+  --font-display: "Baloo 2", "Cairo", sans-serif;
+  --font-sans: "Cairo", "Baloo 2", sans-serif;
+  --shadow-pop: 0 6px 0 color-mix(in oklab, var(--foreground) 15%, transparent);
+  --animate-shake: shake .45s ease-in-out;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -80,8 +90,14 @@
   --card-foreground: oklch(0.129 0.042 264.695);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.58 0.2 285);
+  --primary-foreground: oklch(0.99 0 0);
+  --success: oklch(0.68 0.2 145);
+  --star: oklch(0.86 0.17 90);
+  --star-foreground: oklch(0.3 0.08 60);
+  --vowel: oklch(0.65 0.23 350);
+  --consonant: oklch(0.6 0.17 245);
+  --sky: oklch(0.96 0.04 220);
   --secondary: oklch(0.968 0.007 247.896);
   --secondary-foreground: oklch(0.208 0.042 265.755);
   --muted: oklch(0.968 0.007 247.896);
@@ -116,8 +132,14 @@
   --card-foreground: oklch(0.984 0.003 247.858);
   --popover: oklch(0.208 0.042 265.755);
   --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
+  --primary: oklch(0.72 0.17 285);
+  --primary-foreground: oklch(0.15 0 0);
+  --success: oklch(0.72 0.2 145);
+  --star: oklch(0.86 0.17 90);
+  --star-foreground: oklch(0.3 0.08 60);
+  --vowel: oklch(0.75 0.2 350);
+  --consonant: oklch(0.72 0.15 245);
+  --sky: oklch(0.2 0.04 260);
   --secondary: oklch(0.279 0.041 260.031);
   --secondary-foreground: oklch(0.984 0.003 247.858);
   --muted: oklch(0.279 0.041 260.031);
@@ -154,3 +176,7 @@
     color: var(--color-foreground);
   }
 }
+
+@keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-10px) rotate(-3deg)} 40%{transform:translateX(10px) rotate(3deg)} 60%{transform:translateX(-8px)} 80%{transform:translateX(8px)} }
+@keyframes pop-in { from{opacity:0;transform:scale(.6)} to{opacity:1;transform:scale(1)} }
+body { font-family: var(--font-sans); }

@@ -1,23 +1,43 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { STAGES } from "@/lib/phonics";
+import { useStars } from "@/lib/stars";
+import { StarCounter } from "@/components/StarCounter";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({ meta: [
+    { title: "Phonics Star Builder — خريطة المراحل" },
+    { name: "description", content: "منصة تفاعلية ممتعة لتعليم الأطفال أصوات الحروف الإنجليزية عبر 12 مرحلة." },
+    { property: "og:title", content: "Phonics Star Builder" },
+    { property: "og:description", content: "Fun phonics roadmap for kids with Arabic instructions." },
+  ] }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const { stars } = useStars();
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main dir="rtl" className="min-h-screen bg-sky px-4 pb-16">
+      <header className="mx-auto flex max-w-5xl items-center justify-between py-6">
+        <h1 className="font-display text-3xl font-extrabold text-primary md:text-5xl" dir="ltr">⭐ Phonics Star Builder</h1>
+        <StarCounter stars={stars} />
+      </header>
+      <p className="mx-auto mb-10 max-w-5xl text-center text-xl text-foreground/80">اختر مرحلتك وابدأ رحلة النجوم! 🚀</p>
+      <ol className="mx-auto grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {STAGES.map((s, i) => {
+          const open = s.n === 1;
+          const card = (
+            <div className={`relative h-full rounded-3xl border-4 p-6 text-center shadow-pop transition-transform ${open ? "border-primary bg-card hover:-translate-y-2 hover:rotate-1" : "border-border bg-muted opacity-70"}`}
+              style={{ animation: `pop-in .5s ${i * 0.05}s both` }}>
+              <span className="absolute -top-4 right-4 rounded-full bg-primary px-3 py-1 text-sm font-bold text-primary-foreground">المرحلة {s.n}</span>
+              <div className="text-6xl">{open ? s.emoji : "🔒"}</div>
+              <h2 className="mt-3 font-display text-2xl font-bold" dir="ltr">{s.title}</h2>
+              <p className="mt-1 text-lg text-muted-foreground">{s.ar}</p>
+              <div className="mt-3 text-xl">{open ? (stars > 0 ? "⭐".repeat(Math.min(3, Math.ceil(stars / 5))) : "☆☆☆") : "قريباً"}</div>
+            </div>
+          );
+          return <li key={s.n}>{open ? <Link to="/stage-1">{card}</Link> : card}</li>;
+        })}
+      </ol>
+    </main>
   );
 }
