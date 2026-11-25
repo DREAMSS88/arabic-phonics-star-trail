@@ -46,12 +46,19 @@ function LearnGrid() {
       <p className="mb-6 text-center text-xl">اضغط على الحرف لتسمع صوته 🔊 — <span className="text-vowel font-bold">الوردي = حروف متحركة</span>، <span className="text-consonant font-bold">الأزرق = حروف ساكنة</span></p>
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6" dir="ltr">
         {LETTERS.map((x) => (
-          <button key={x.l} onClick={() => { speak(x.sound); setTimeout(() => speak(`${x.sound}. ${x.word}`), 50); }}
-            className={`group rounded-3xl border-4 bg-card p-4 shadow-pop transition-transform hover:-translate-y-1 active:scale-95 ${x.vowel ? "border-vowel" : "border-consonant"}`}>
-            <div className={`font-display text-5xl font-extrabold ${x.vowel ? "text-vowel" : "text-consonant"}`}>{x.l.toUpperCase()}{x.l}</div>
-            <div className="my-2 text-5xl transition-transform group-hover:scale-125">{x.emoji}</div>
-            <div className="text-lg font-semibold text-muted-foreground">{x.word}</div>
-          </button>
+          <div key={x.l} className={`rounded-3xl border-4 bg-card p-4 shadow-pop ${x.vowel ? "border-vowel" : "border-consonant"}`}>
+            <button onClick={() => speak(`${x.sound}. ${x.word}`)} className="group w-full transition-transform active:scale-95">
+              <div className={`font-display text-5xl font-extrabold ${x.vowel ? "text-vowel" : "text-consonant"}`}>{x.l.toUpperCase()}{x.l}</div>
+              <div className="my-2 text-5xl transition-transform group-hover:scale-125">{x.emoji}</div>
+              <div className="text-lg font-semibold text-muted-foreground">{x.alt ? `${x.alt.mainLabel} · ` : ""}{x.word}</div>
+            </button>
+            {x.alt && (
+              <button onClick={() => speak(`${x.alt!.sound}. ${x.alt!.word}`)} className="mt-2 w-full rounded-2xl bg-muted py-2 transition active:scale-95">
+                <span className="text-3xl">{x.alt.emoji}</span>
+                <div className="text-lg font-semibold text-muted-foreground">{x.alt.label} · {x.alt.word}</div>
+              </button>
+            )}
+          </div>
         ))}
       </div>
     </>

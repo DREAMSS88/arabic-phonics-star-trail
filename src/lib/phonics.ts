@@ -1,4 +1,4 @@
-export type Letter = { l: string; sound: string; word: string; emoji: string; vowel: boolean };
+export type Letter = { l: string; sound: string; word: string; emoji: string; vowel: boolean; alt?: { label: string; sound: string; word: string; emoji: string; mainLabel: string } };
 // Spoken approximations of pure phonetic sounds (never letter names).
 export const LETTERS: Letter[] = [
   { l: "a", sound: "aah", word: "apple", emoji: "🍎", vowel: true },
@@ -7,9 +7,9 @@ export const LETTERS: Letter[] = [
   { l: "d", sound: "duh", word: "dog", emoji: "🐶", vowel: false },
   { l: "e", sound: "eh", word: "egg", emoji: "🥚", vowel: true },
   { l: "f", sound: "fff", word: "fish", emoji: "🐟", vowel: false },
-  { l: "g", sound: "guh", word: "goat", emoji: "🐐", vowel: false },
+  { l: "g", sound: "guh", word: "goat", emoji: "🐐", vowel: false, alt: { mainLabel: "G ثقيل", label: "G ناعم", sound: "juh", word: "giraffe", emoji: "🦒" } },
   { l: "h", sound: "hah", word: "hat", emoji: "🎩", vowel: false },
-  { l: "i", sound: "ih", word: "insect", emoji: "🐞", vowel: true },
+  { l: "i", sound: "ihh", word: "insect", emoji: "🐞", vowel: true },
   { l: "j", sound: "juh", word: "jam", emoji: "🍯", vowel: false },
   { l: "k", sound: "kuh", word: "kite", emoji: "🪁", vowel: false },
   { l: "l", sound: "lll", word: "lion", emoji: "🦁", vowel: false },
