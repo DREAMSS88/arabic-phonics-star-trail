@@ -65,10 +65,19 @@ function LearnGrid() {
   );
 }
 
+const soundsOf = (x: Letter) => [x.sound, ...(x.alt ? [x.alt.sound] : [])];
 function pickRound(): { target: Letter; options: Letter[] } {
   const shuffled = [...LETTERS].sort(() => Math.random() - 0.5);
-  const options = shuffled.slice(0, 3);
-  return { target: options[Math.floor(Math.random() * 3)]!, options };
+  const target = shuffled[0]!;
+  const used = new Set(soundsOf(target));
+  const options = [target];
+  for (const x of shuffled.slice(1)) {
+    if (options.length === 3) break;
+    if (soundsOf(x).some((s) => used.has(s))) continue; // e.g. never C with K, or S with soft C
+    soundsOf(x).forEach((s) => used.add(s));
+    options.push(x);
+  }
+  return { target, options: options.sort(() => Math.random() - 0.5) };
 }
 
 function Quiz({ onCorrect }: { onCorrect: () => void }) {
