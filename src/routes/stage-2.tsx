@@ -19,7 +19,7 @@ type W = { w: string; e: string };
 const VOWELS: { v: string; sound: string; words: W[] }[] = [
   { v: "a", sound: "aah", words: [{ w: "cat", e: "🐱" }, { w: "hat", e: "🎩" }, { w: "bag", e: "👜" }, { w: "map", e: "🗺️" }] },
   { v: "e", sound: "eh", words: [{ w: "bed", e: "🛏️" }, { w: "hen", e: "🐔" }, { w: "pen", e: "🖊️" }, { w: "net", e: "🥅" }] },
-  { v: "i", sound: "ih.", words: [{ w: "pig", e: "🐷" }, { w: "pin", e: "📌" }, { w: "lip", e: "👄" }, { w: "six", e: "6️⃣" }] },
+  { v: "i", sound: "ee", words: [{ w: "zip", e: "🤐" }, { w: "pin", e: "📌" }, { w: "lip", e: "👄" }, { w: "six", e: "6️⃣" }] },
   { v: "o", sound: "ah", words: [{ w: "dog", e: "🐶" }, { w: "box", e: "📦" }, { w: "pot", e: "🍲" }, { w: "fox", e: "🦊" }] },
   { v: "u", sound: "uh", words: [{ w: "sun", e: "☀️" }, { w: "bus", e: "🚌" }, { w: "cup", e: "☕" }, { w: "bug", e: "🐛" }] },
 ];

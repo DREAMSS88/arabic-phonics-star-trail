@@ -26,6 +26,39 @@ const BLENDS = [
   { b: "sp", words: [{ w: "spoon", e: "🥄" }, { w: "spider", e: "🕷️" }] },
 ];
 
+const CONS = "bcdfghjklmnpqrstvwxyz".split("");
+const VOWELS = ["a", "e", "i", "o", "u"];
+const VSAY: Record<string, string> = { a: "ah", e: "eh", i: "ee", o: "oh", u: "oo" };
+const CSAY: Record<string, string> = { c: "k", g: "g", q: "kw", x: "ks", w: "w", y: "y" };
+const syl = (c: string, v: string) => `${CSAY[c] ?? c}${VSAY[v]}`;
+
+function Syllables() {
+  return (
+    <div className="mx-auto mt-10 max-w-3xl">
+      <p className="mb-4 text-center text-xl">جدول دمج الحرف الساكن مع المتحرك — اضغط على المقطع لتسمعه 🔊</p>
+      <div className="overflow-x-auto rounded-3xl bg-card p-3 shadow-pop" dir="ltr">
+        <table className="w-full border-separate border-spacing-1 text-center font-display text-2xl font-extrabold">
+          <thead><tr><th />{VOWELS.map((v) => <th key={v} className="rounded-xl bg-vowel/20 py-2 text-vowel">{v}</th>)}</tr></thead>
+          <tbody>
+            {CONS.map((c) => (
+              <tr key={c}>
+                <th className="rounded-xl bg-consonant/20 px-3 text-consonant">{c}</th>
+                {VOWELS.map((v) => (
+                  <td key={v}>
+                    <button onClick={() => speak(syl(c, v))} className="w-full rounded-xl bg-muted py-2 transition hover:-translate-y-0.5 active:scale-95">
+                      <span className="text-consonant">{c}</span><span className="text-vowel">{v}</span>
+                    </button>
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
 function Learn() {
   return (
     <>
@@ -43,6 +76,7 @@ function Learn() {
           </div>
         ))}
       </div>
+      <Syllables />
     </>
   );
 }

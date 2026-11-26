@@ -17,7 +17,7 @@ export const Route = createFileRoute("/stage-3")({
 });
 
 const WORDS = [
-  { w: "cat", e: "🐱" }, { w: "dog", e: "🐶" }, { w: "pig", e: "🐷" }, { w: "sun", e: "☀️" }, { w: "hat", e: "🎩" },
+  { w: "cat", e: "🐱" }, { w: "dog", e: "🐶" }, { w: "jet", e: "✈️" }, { w: "sun", e: "☀️" }, { w: "hat", e: "🎩" },
   { w: "bed", e: "🛏️" }, { w: "bus", e: "🚌" }, { w: "fox", e: "🦊" }, { w: "hen", e: "🐔" }, { w: "cup", e: "☕" },
   { w: "map", e: "🗺️" }, { w: "box", e: "📦" }, { w: "bug", e: "🐛" }, { w: "net", e: "🥅" }, { w: "pin", e: "📌" }, { w: "van", e: "🚐" },
 ];
