@@ -38,7 +38,7 @@ export const STAGES = [
   { n: 6, title: "Magic E", ar: "حرف E السحري", emoji: "🪄" },
   { n: 7, title: "Long Vowels", ar: "الحروف المتحركة الطويلة", emoji: "🌈" },
   { n: 8, title: "R-Controlled", ar: "الحروف مع R", emoji: "🚗" },
-  { n: 9, title: "Diphthongs", ar: "الأصوات المزدوجة", emoji: "🎵" },
+  { n: 9, title: "GH Sounds", ar: "أسرار gh: صامت أم ف؟", emoji: "🤫" },
   { n: 10, title: "Sight Words", ar: "الكلمات البصرية", emoji: "👀" },
   { n: 11, title: "Sentences", ar: "قراءة الجمل", emoji: "📖" },
   { n: 12, title: "Story Time", ar: "وقت القصة", emoji: "🏆" },

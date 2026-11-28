@@ -26,7 +26,7 @@ function Index() {
       <p className="mx-auto mb-10 max-w-5xl text-center text-xl text-foreground/80">اختر مرحلتك وابدأ رحلة النجوم! 🚀</p>
       <ol className="mx-auto grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {STAGES.map((s, i) => {
-          const open = s.n <= 8;
+          const open = s.n <= 9;
           const card = (
             <div className={`relative h-full rounded-3xl border-4 p-6 text-center shadow-pop transition-transform ${open ? "border-primary bg-card hover:-translate-y-2 hover:rotate-1" : "border-border bg-muted opacity-70"}`}
               style={{ animation: `pop-in .5s ${i * 0.05}s both` }}>
@@ -37,7 +37,7 @@ function Index() {
               <div className="mt-3 text-xl">{open ? (stars > 0 ? "⭐".repeat(Math.min(3, Math.ceil(stars / 5))) : "☆☆☆") : "قريباً"}</div>
             </div>
           );
-          return <li key={s.n}>{open ? (s.n === 1 ? <Link to="/stage-1">{card}</Link> : s.n === 2 ? <Link to="/stage-2">{card}</Link> : s.n === 3 ? <Link to="/stage-3">{card}</Link> : s.n === 4 ? <Link to="/stage-4">{card}</Link> : s.n === 5 ? <Link to="/stage-5">{card}</Link> : s.n === 6 ? <Link to="/stage-6">{card}</Link> : s.n === 7 ? <Link to="/stage-7">{card}</Link> : <Link to="/stage-8">{card}</Link>) : card}</li>;
+          return <li key={s.n}>{open ? (s.n === 1 ? <Link to="/stage-1">{card}</Link> : s.n === 2 ? <Link to="/stage-2">{card}</Link> : s.n === 3 ? <Link to="/stage-3">{card}</Link> : s.n === 4 ? <Link to="/stage-4">{card}</Link> : s.n === 5 ? <Link to="/stage-5">{card}</Link> : s.n === 6 ? <Link to="/stage-6">{card}</Link> : s.n === 7 ? <Link to="/stage-7">{card}</Link> : s.n === 8 ? <Link to="/stage-8">{card}</Link> : <Link to="/stage-9">{card}</Link>) : card}</li>;
         })}
       </ol>
     </main>
