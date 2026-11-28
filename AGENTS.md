@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Phonics stages
+- Keep Stage 8 word data and sound-family quiz selection in a browser-safe library, separate from its route, so equivalent sounds never become competing answers and the logic can be tested.
