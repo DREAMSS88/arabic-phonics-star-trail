@@ -11,6 +11,8 @@ export const Route = createFileRoute("/stage-2")({
     { name: "description", content: "تعلّم أصوات a e i o u القصيرة مع كلمات وصور، ثم أكمل الحرف الناقص لتجمع النجوم." },
     { property: "og:title", content: "Stage 2: Short Vowels" },
     { property: "og:description", content: "Hear short vowel sounds in words and find the missing vowel." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
   ] }),
   component: Stage2,
 });

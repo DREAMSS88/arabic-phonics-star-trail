@@ -9,6 +9,8 @@ export const Route = createFileRoute("/stage-6")({
     { name: "description", content: "تعلّم قاعدة E السحرية: كيف يتغيّر صوت الكلمة عندما نضيف e في آخرها." },
     { property: "og:title", content: "Stage 6: Magic E" },
     { property: "og:description", content: "See how a silent e changes cap to cape and kit to kite." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
   ] }),
   component: () => <StageShell title="المرحلة 6: حرف E السحري" learn={<Learn />} quiz={(add) => <ChoiceQuiz instruction="استمع إلى الكلمة واختر الكلمة الصحيحة 👂" makeRound={makeRound} onCorrect={add} />} />,
 });

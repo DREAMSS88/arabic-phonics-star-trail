@@ -31,4 +31,4 @@ use the editor.
 
 ## Phonics stages
 - Keep Stage 8 word data and sound-family quiz selection in a browser-safe library, separate from its route, so equivalent sounds never become competing answers and the logic can be tested.
-- Keep GH examples and bilingual narration in a browser-safe library; sequence browser speech by language and cancel it on navigation so Arabic rules and English examples use appropriate device voices without overlapping.
+- Keep Stage 9 GH word classification in a browser-safe library, separate from its route, so silent vs /f/ answers stay testable.

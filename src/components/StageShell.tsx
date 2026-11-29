@@ -52,7 +52,7 @@ export function ChoiceQuiz({ instruction, makeRound, onCorrect }: { instruction:
       <p className="mb-4 text-2xl font-bold">{instruction}</p>
       <button onClick={() => speak(r.say)} className="mb-6 rounded-full bg-primary px-10 py-5 text-3xl font-bold text-primary-foreground shadow-pop transition active:scale-95">🔊 استمع</button>
       {r.prompt}
-      <div className="grid grid-cols-3 gap-4" dir="ltr">
+      <div className={`grid gap-4 ${r.options.length === 2 ? "grid-cols-2" : "grid-cols-3"}`} dir="ltr">
         {r.options.map((o) => {
           const ok = won && o.key === r.answer, bad = wrong.includes(o.key);
           return (

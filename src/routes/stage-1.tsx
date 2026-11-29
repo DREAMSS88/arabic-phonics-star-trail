@@ -12,6 +12,8 @@ export const Route = createFileRoute("/stage-1")({
     { name: "description", content: "استمع لأصوات الحروف من A إلى Z والعب اختبار الأصوات لتجمع النجوم." },
     { property: "og:title", content: "Stage 1: Letters & Sounds" },
     { property: "og:description", content: "Tap letters to hear pure phonics sounds, then play the sound quiz." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
   ] }),
   component: Stage1,
 });

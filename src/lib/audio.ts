@@ -16,32 +16,6 @@ export function stopSpeech() {
   if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
 }
 
-export type SpeechPart = { text: string; lang: "ar-SA" | "en-US" };
-export function speakSequence(parts: readonly SpeechPart[], onDone: () => void, onError: () => void): boolean {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
-  const synthesis = window.speechSynthesis;
-  const arabic = synthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith("ar"));
-  if (parts.some((part) => part.lang === "ar-SA") && !arabic) return false;
-  stopSpeech();
-  const run = speechRun;
-  const play = (index: number) => {
-    if (run !== speechRun) return;
-    const part = parts[index];
-    if (!part) { onDone(); return; }
-    const utterance = new SpeechSynthesisUtterance(part.text);
-    const selected = part.lang === "ar-SA" ? arabic : pickVoice();
-    if (selected) utterance.voice = selected;
-    utterance.lang = part.lang;
-    utterance.rate = 0.8;
-    utterance.pitch = 1.1;
-    utterance.onend = () => play(index + 1);
-    utterance.onerror = () => { if (run === speechRun) { stopSpeech(); onError(); } };
-    synthesis.speak(utterance);
-  };
-  play(0);
-  return true;
-}
-
 export function speak(text: string) {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
   const s = window.speechSynthesis; stopSpeech();
