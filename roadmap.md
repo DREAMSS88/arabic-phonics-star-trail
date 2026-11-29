@@ -3,3 +3,4 @@
 - [x] Open Stage 8 from the roadmap and verify learning, quiz feedback, and rewards.
 - [x] Add Stage 9 GH examples, Arabic rule text, and quiz.
 - [x] Remove the Stage 9 rule narration button (user request) and verify the stage.
+- [x] Open Stage 10 sight words with pronouns I, we, they (أنا، نحن، هم).
