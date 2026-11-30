@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as Stage1RouteImport } from './routes/stage-1'
 import { Route as Stage10RouteImport } from './routes/stage-10'
+import { Route as Stage11RouteImport } from './routes/stage-11'
 import { Route as Stage2RouteImport } from './routes/stage-2'
 import { Route as Stage3RouteImport } from './routes/stage-3'
 import { Route as Stage4RouteImport } from './routes/stage-4'
@@ -34,6 +35,11 @@ const Stage1Route = Stage1RouteImport.update({
 const Stage10Route = Stage10RouteImport.update({
   id: '/stage-10',
   path: '/stage-10',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Stage11Route = Stage11RouteImport.update({
+  id: '/stage-11',
+  path: '/stage-11',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Stage2Route = Stage2RouteImport.update({
@@ -81,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/stage-1': typeof Stage1Route
   '/stage-10': typeof Stage10Route
+  '/stage-11': typeof Stage11Route
   '/stage-2': typeof Stage2Route
   '/stage-3': typeof Stage3Route
   '/stage-4': typeof Stage4Route
@@ -94,6 +101,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/stage-1': typeof Stage1Route
   '/stage-10': typeof Stage10Route
+  '/stage-11': typeof Stage11Route
   '/stage-2': typeof Stage2Route
   '/stage-3': typeof Stage3Route
   '/stage-4': typeof Stage4Route
@@ -108,6 +116,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/stage-1': typeof Stage1Route
   '/stage-10': typeof Stage10Route
+  '/stage-11': typeof Stage11Route
   '/stage-2': typeof Stage2Route
   '/stage-3': typeof Stage3Route
   '/stage-4': typeof Stage4Route
@@ -123,6 +132,7 @@ export interface FileRouteTypes {
     | '/'
     | '/stage-1'
     | '/stage-10'
+    | '/stage-11'
     | '/stage-2'
     | '/stage-3'
     | '/stage-4'
@@ -136,6 +146,7 @@ export interface FileRouteTypes {
     | '/'
     | '/stage-1'
     | '/stage-10'
+    | '/stage-11'
     | '/stage-2'
     | '/stage-3'
     | '/stage-4'
@@ -149,6 +160,7 @@ export interface FileRouteTypes {
     | '/'
     | '/stage-1'
     | '/stage-10'
+    | '/stage-11'
     | '/stage-2'
     | '/stage-3'
     | '/stage-4'
@@ -163,6 +175,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   Stage1Route: typeof Stage1Route
   Stage10Route: typeof Stage10Route
+  Stage11Route: typeof Stage11Route
   Stage2Route: typeof Stage2Route
   Stage3Route: typeof Stage3Route
   Stage4Route: typeof Stage4Route
@@ -194,6 +207,13 @@ declare module '@tanstack/react-router' {
       path: '/stage-10'
       fullPath: '/stage-10'
       preLoaderRoute: typeof Stage10RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stage-11': {
+      id: '/stage-11'
+      path: '/stage-11'
+      fullPath: '/stage-11'
+      preLoaderRoute: typeof Stage11RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/stage-2': {
@@ -259,6 +279,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   Stage1Route: Stage1Route,
   Stage10Route: Stage10Route,
+  Stage11Route: Stage11Route,
   Stage2Route: Stage2Route,
   Stage3Route: Stage3Route,
   Stage4Route: Stage4Route,

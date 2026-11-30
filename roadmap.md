@@ -5,3 +5,4 @@
 - [x] Remove the Stage 9 rule narration button (user request) and verify the stage.
 - [x] Open Stage 10 sight words with pronouns I, we, they (أنا، نحن، هم).
 - [x] Expand Stage 10 personal and possessive pronouns with translated spoken examples and verify the sentence quiz.
+- [ ] Add Stage 11 sentence-order and yes/no question explanations with word-order and short-answer exercises; test and verify rewards.

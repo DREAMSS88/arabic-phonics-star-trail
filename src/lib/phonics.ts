@@ -40,6 +40,6 @@ export const STAGES = [
   { n: 8, title: "R-Controlled", ar: "الحروف مع R", emoji: "🚗" },
   { n: 9, title: "GH Sounds", ar: "أسرار gh: صامت أم ف؟", emoji: "🤫" },
   { n: 10, title: "Sight Words", ar: "الكلمات البصرية", emoji: "👀" },
-  { n: 11, title: "Sentences", ar: "قراءة الجمل", emoji: "📖" },
+  { n: 11, title: "Sentences & Questions", ar: "ترتيب الجملة والسؤال", emoji: "🧩" },
   { n: 12, title: "Story Time", ar: "وقت القصة", emoji: "🏆" },
 ];
