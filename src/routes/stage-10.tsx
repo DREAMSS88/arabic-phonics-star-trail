@@ -22,7 +22,7 @@ function Learn() {
     <div className="mx-auto max-w-5xl">
       <section className="mx-auto mb-8 max-w-3xl text-center">
         <h2 className="mb-3 font-display text-3xl font-extrabold text-primary">👀 الضمائر</h2>
-        <p className="text-xl leading-relaxed">كلمات نراها كثيرًا ونحفظ شكلها لنقرأها بسرعة. اضغط على الكلمة لتسمعها، ثم استمع إلى الجملة.</p>
+        <p className="text-xl leading-relaxed">أنا: أتحدث عن نفسي. نحن: أتحدث عن نفسي ومعي آخرون. هم: أتحدث عن مجموعة أخرى.</p>
       </section>
       <div className="grid gap-5 sm:grid-cols-3">
         {PRONOUNS.map((p) => (
@@ -43,6 +43,6 @@ function makeRound(): Round {
   return {
     say: q.word, answer: q.answer,
     prompt: <div className="mb-6"><div className="text-7xl">{q.emoji}</div><p className="mt-2 text-3xl font-bold">{q.arabic}</p></div>,
-    options: shuffle([...q.options]).map((w) => ({ key: w, view: w })),
+    options: shuffle([...q.options]).map((w) => ({ key: w, view: <span className="text-2xl sm:text-4xl">{w}</span> })),
   };
 }
