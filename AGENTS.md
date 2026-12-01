@@ -34,3 +34,4 @@ use the editor.
 - Keep Stage 9 GH word classification in a browser-safe library, separate from its route, so silent vs /f/ answers stay testable.
 - Keep Stage 10 sight-word data in src/lib/sight-words.ts so words are added in one place and quiz logic stays testable.
 - Keep Stage 11 sentence/question pairs and ordering validation in a browser-safe library; use explicit curated grammar examples so question transformations and yes/no answers remain accurate and testable.
+- Keep Stage 12 stories and question selection in src/lib/stories.ts so content and answers stay testable.
