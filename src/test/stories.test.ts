@@ -9,3 +9,13 @@ describe("Stage 12 stories", () => {
     expect(pickQuestion(0, () => seq[k++]!)).not.toBe(0);
   });
 });
+import { G_STORY, G_WORDS, cleanWord, pyramidRows } from "@/lib/stories";
+describe("Stage 12 pyramids and G story", () => {
+  it("builds a pyramid one word at a time", () => {
+    expect(pyramidRows("The car is red.")).toEqual(["The", "The car", "The car is", "The car is red."]);
+  });
+  it("classifies every g word in the story", () => {
+    for (const l of G_STORY.lines) for (const w of l.en.split(" ").map(cleanWord)) if (w.includes("g")) expect(G_WORDS[w], w).toBeDefined();
+    expect(G_WORDS["giant"]).toBe("soft"); expect(G_WORDS["goats"]).toBe("hard"); expect(G_WORDS["get"]).toBe("hard");
+  });
+});
