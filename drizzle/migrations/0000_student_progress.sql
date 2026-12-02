@@ -1,0 +1,11 @@
+CREATE TABLE public.students (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), name text NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE public.star_events (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), student_id uuid NOT NULL REFERENCES public.students(id) ON DELETE CASCADE, stage int NOT NULL DEFAULT 0, created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE public.visits (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), student_id uuid NOT NULL REFERENCES public.students(id) ON DELETE CASCADE, created_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX star_events_student_idx ON public.star_events(student_id, created_at);
+CREATE INDEX visits_student_idx ON public.visits(student_id, created_at);
+GRANT ALL ON public.students TO service_role;
+GRANT ALL ON public.star_events TO service_role;
+GRANT ALL ON public.visits TO service_role;
+ALTER TABLE public.students ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.star_events ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.visits ENABLE ROW LEVEL SECURITY;
