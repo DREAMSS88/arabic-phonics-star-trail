@@ -29,3 +29,11 @@ export function stageFromPath(path: string) {
   const m = /^\/stage-(\d+)/.exec(path);
   return m ? Number(m[1]) : 0;
 }
+
+export function accuracyLevel(answers: number, correct: number) {
+  if (answers < 10) return "بانتظار التقييم";
+  const accuracy = correct / answers * 100;
+  return accuracy >= 80 ? "متقدّم" : accuracy >= 60 ? "نامٍ" : "بحاجة إلى تدريب";
+}
+
+export const STAGES_TO_DISPLAY = Array.from({ length: 12 }, (_, i) => i + 1);

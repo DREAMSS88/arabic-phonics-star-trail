@@ -4,6 +4,7 @@ import { ArrowLeft, Check, RotateCcw, Undo2, Volume2 } from "lucide-react";
 import confetti from "canvas-confetti";
 import { Button } from "@/components/ui/button";
 import { StageShell, shuffle } from "@/components/StageShell";
+import { useRecordWrong } from "@/lib/stars";
 import { playSuccess, playTryAgain, speak } from "@/lib/audio";
 import { SENTENCE_EXAMPLES, isWordOrderCorrect, sentenceWords, wordBank } from "@/lib/sentences";
 
@@ -59,6 +60,7 @@ function Practice({ onCorrect }: { onCorrect: () => void }) {
 }
 function Exercise({ mode, onCorrect }: { mode: "sentence" | "question" | "answer"; onCorrect: () => void }) {
   const [index, setIndex] = useState(0);
+  const recordWrong = useRecordWrong();
   const [selected, setSelected] = useState<number[]>([]);
   const [bank, setBank] = useState<string[]>(() => shuffle(wordBank(SENTENCE_EXAMPLES[0] ?? fail(), mode === "question")));
   const [status, setStatus] = useState<"idle" | "wrong" | "won">("idle");
@@ -70,7 +72,7 @@ function Exercise({ mode, onCorrect }: { mode: "sentence" | "question" | "answer
   const positive = index % 2 === 0;
   const expected = positive ? e.yes : e.no;
   const reward = () => { if (status === "won") return; setStatus("won"); setBad(null); playSuccess(); onCorrect(); confetti({ particleCount: 120, spread: 85 }); };
-  const wrong = (key: string) => { setStatus("wrong"); setBad(key); playTryAgain(); };
+  const wrong = (key: string) => { setStatus("wrong"); setBad(key); playTryAgain(); recordWrong(); };
   const next = () => {
     const n = (index + 1) % SENTENCE_EXAMPLES.length;
     const example = SENTENCE_EXAMPLES[n];

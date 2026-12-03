@@ -35,3 +35,9 @@ use the editor.
 - Keep Stage 10 sight-word data in src/lib/sight-words.ts so words are added in one place and quiz logic stays testable.
 - Keep Stage 11 sentence/question pairs and ordering validation in a browser-safe library; use explicit curated grammar examples so question transformations and yes/no answers remain accurate and testable.
 - Keep Stage 12 stories and question selection in src/lib/stories.ts so content and answers stay testable.
+
+## Student progress
+- Keep the teacher password gate and student selection in encrypted server sessions; guard every private read and roster write server-side, because client storage must never grant teacher access.
+- Store quiz outcomes, stars, and visits as events and aggregate in SQL; assessment levels use answer accuracy, not rewards or visit counts, to avoid claiming that engagement proves learning.
+- Name-only student selection is a classroom convenience, not verified identity; expose only roster display names publicly and scope student writes to the selected server session.
+- Generate weekly teacher narratives on explicit action through the Gateway SDK using anonymous aggregate totals; stream and save the result so reads do not repeat inference or expose student identities.

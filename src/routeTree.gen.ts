@@ -22,6 +22,8 @@ import { Route as Stage6RouteImport } from './routes/stage-6'
 import { Route as Stage7RouteImport } from './routes/stage-7'
 import { Route as Stage8RouteImport } from './routes/stage-8'
 import { Route as Stage9RouteImport } from './routes/stage-9'
+import { Route as TeacherRouteImport } from './routes/teacher'
+import { Route as ApiPublicWeeklySummaryRouteImport } from './routes/api/public/weekly-summary'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -88,6 +90,16 @@ const Stage9Route = Stage9RouteImport.update({
   path: '/stage-9',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TeacherRoute = TeacherRouteImport.update({
+  id: '/teacher',
+  path: '/teacher',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicWeeklySummaryRoute = ApiPublicWeeklySummaryRouteImport.update({
+  id: '/api/public/weekly-summary',
+  path: '/api/public/weekly-summary',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -103,6 +115,8 @@ export interface FileRoutesByFullPath {
   '/stage-7': typeof Stage7Route
   '/stage-8': typeof Stage8Route
   '/stage-9': typeof Stage9Route
+  '/teacher': typeof TeacherRoute
+  '/api/public/weekly-summary': typeof ApiPublicWeeklySummaryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -118,6 +132,8 @@ export interface FileRoutesByTo {
   '/stage-7': typeof Stage7Route
   '/stage-8': typeof Stage8Route
   '/stage-9': typeof Stage9Route
+  '/teacher': typeof TeacherRoute
+  '/api/public/weekly-summary': typeof ApiPublicWeeklySummaryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -134,6 +150,8 @@ export interface FileRoutesById {
   '/stage-7': typeof Stage7Route
   '/stage-8': typeof Stage8Route
   '/stage-9': typeof Stage9Route
+  '/teacher': typeof TeacherRoute
+  '/api/public/weekly-summary': typeof ApiPublicWeeklySummaryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -151,6 +169,8 @@ export interface FileRouteTypes {
     | '/stage-7'
     | '/stage-8'
     | '/stage-9'
+    | '/teacher'
+    | '/api/public/weekly-summary'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -166,6 +186,8 @@ export interface FileRouteTypes {
     | '/stage-7'
     | '/stage-8'
     | '/stage-9'
+    | '/teacher'
+    | '/api/public/weekly-summary'
   id:
     | '__root__'
     | '/'
@@ -181,6 +203,8 @@ export interface FileRouteTypes {
     | '/stage-7'
     | '/stage-8'
     | '/stage-9'
+    | '/teacher'
+    | '/api/public/weekly-summary'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -197,6 +221,8 @@ export interface RootRouteChildren {
   Stage7Route: typeof Stage7Route
   Stage8Route: typeof Stage8Route
   Stage9Route: typeof Stage9Route
+  TeacherRoute: typeof TeacherRoute
+  ApiPublicWeeklySummaryRoute: typeof ApiPublicWeeklySummaryRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -292,6 +318,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Stage9RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/teacher': {
+      id: '/teacher'
+      path: '/teacher'
+      fullPath: '/teacher'
+      preLoaderRoute: typeof TeacherRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/weekly-summary': {
+      id: '/api/public/weekly-summary'
+      path: '/api/public/weekly-summary'
+      fullPath: '/api/public/weekly-summary'
+      preLoaderRoute: typeof ApiPublicWeeklySummaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -309,6 +349,8 @@ const rootRouteChildren: RootRouteChildren = {
   Stage7Route: Stage7Route,
   Stage8Route: Stage8Route,
   Stage9Route: Stage9Route,
+  TeacherRoute: TeacherRoute,
+  ApiPublicWeeklySummaryRoute: ApiPublicWeeklySummaryRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

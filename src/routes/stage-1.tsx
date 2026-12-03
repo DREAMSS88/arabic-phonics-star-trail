@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import confetti from "canvas-confetti";
 import { LETTERS, type Letter } from "@/lib/phonics";
 import { initVoices, speak, playSuccess, playTryAgain, playPop } from "@/lib/audio";
-import { useStars } from "@/lib/stars";
+import { useStars, useRecordWrong } from "@/lib/stars";
 import { StarCounter } from "@/components/StarCounter";
 
 export const Route = createFileRoute("/stage-1")({
@@ -85,6 +85,7 @@ function pickRound(): { target: Letter; options: Letter[] } {
 function Quiz({ onCorrect }: { onCorrect: () => void }) {
   const [round, setRound] = useState<ReturnType<typeof pickRound> | null>(null);
   const [wrong, setWrong] = useState<string[]>([]);
+  const recordWrong = useRecordWrong();
   const [shake, setShake] = useState<string | null>(null);
   const [won, setWon] = useState(false);
   useEffect(() => { setRound(pickRound()); }, []);
@@ -97,7 +98,7 @@ function Quiz({ onCorrect }: { onCorrect: () => void }) {
       confetti({ particleCount: 160, spread: 100, origin: { y: 0.6 } });
       setTimeout(next, 2000);
     } else {
-      setWrong((w) => [...w, x.l]); setShake(x.l); playTryAgain();
+      setWrong((w) => [...w, x.l]); setShake(x.l); playTryAgain(); recordWrong();
       setTimeout(() => setShake(null), 500);
     }
   };

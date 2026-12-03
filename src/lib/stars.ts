@@ -1,36 +1,56 @@
 import { useEffect, useState } from "react";
-import { getStudentStars, recordStar, recordVisit } from "./progress.functions";
+import { useServerFn } from "@tanstack/react-start";
+import { getStudentStars, recordAnswer, recordVisit } from "./progress.functions";
 import { stageFromPath } from "./progress";
 
+// Device-only stars remain available for guests, never merged into a student.
 const KEY = "psb-stars";
-const STUDENT = "psb-student";
-export type Student = { id: string; name: string };
-
-export function getStudent(): Student | null {
-  try { return JSON.parse(localStorage.getItem(STUDENT) ?? "null"); } catch { return null; }
+const ACTIVE = "psb-active-student";
+export function studentSelected(selected: boolean) {
+  if (selected) sessionStorage.setItem(ACTIVE, "yes"); else sessionStorage.removeItem(ACTIVE);
+  window.dispatchEvent(new Event("psb-student-change"));
 }
-export function setStudent(s: Student | null) {
-  if (s) localStorage.setItem(STUDENT, JSON.stringify(s)); else localStorage.removeItem(STUDENT);
-  sessionStorage.removeItem("psb-visit");
+export function useRecordWrong() {
+  const save = useServerFn(recordAnswer);
+  return () => {
+    if (sessionStorage.getItem(ACTIVE) !== "yes") return;
+    const stage = stageFromPath(window.location.pathname);
+    if (stage) void save({ data: { stage, correct: false } }).catch(() => window.dispatchEvent(new Event("psb-save-error")));
+  };
 }
-export function logVisitOnce(s: Student) {
-  if (sessionStorage.getItem("psb-visit") === s.id) return;
-  sessionStorage.setItem("psb-visit", s.id);
-  recordVisit({ data: { studentId: s.id } }).catch(() => {});
-}
-
 export function useStars() {
   const [stars, setStars] = useState(0);
+  const read = useServerFn(getStudentStars);
+  const save = useServerFn(recordAnswer);
+  const visit = useServerFn(recordVisit);
   useEffect(() => {
-    const s = getStudent();
-    if (!s) { setStars(Number(localStorage.getItem(KEY) ?? 0)); return; }
-    logVisitOnce(s);
-    getStudentStars({ data: { studentId: s.id } }).then((r) => setStars(r.stars)).catch(() => {});
-  }, []);
+    let alive = true;
+    const refresh = () => { void read().then((r) => {
+      if (!alive) return;
+      if (r) {
+        sessionStorage.setItem(ACTIVE, "yes");
+        setStars(r.stars);
+        if (!sessionStorage.getItem("psb-visit")) {
+          sessionStorage.setItem("psb-visit", "yes");
+          void visit().catch(() => sessionStorage.removeItem("psb-visit"));
+        }
+      } else { sessionStorage.removeItem(ACTIVE); setStars(Number(localStorage.getItem(KEY) ?? 0)); }
+    }).catch(() => {}); };
+    refresh();
+    window.addEventListener("psb-student-change", refresh);
+    return () => { alive = false; window.removeEventListener("psb-student-change", refresh); };
+  }, [read, visit]);
   const add = () => {
-    const s = getStudent();
-    setStars((n) => { if (!s) localStorage.setItem(KEY, String(n + 1)); return n + 1; });
-    if (s) recordStar({ data: { studentId: s.id, stage: stageFromPath(window.location.pathname) } }).catch(() => {});
+    if (sessionStorage.getItem(ACTIVE) !== "yes") {
+      setStars((n) => { localStorage.setItem(KEY, String(n + 1)); return n + 1; });
+      return;
+    }
+    const stage = stageFromPath(window.location.pathname);
+    setStars((n) => n + 1);
+    void save({ data: { stage, correct: true } }).catch(() => {
+      setStars((n) => Math.max(0, n - 1));
+      window.dispatchEvent(new Event("psb-save-error"));
+    });
   };
   return { stars, add };
 }

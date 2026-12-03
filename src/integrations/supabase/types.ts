@@ -14,6 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
+      answer_events: {
+        Row: {
+          correct: boolean
+          created_at: string
+          id: string
+          stage: number
+          student_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          correct: boolean
+          created_at?: string
+          id?: string
+          stage: number
+          student_id: string
+        }
+        Update: {
+          correct?: boolean
+          created_at?: string
+          id?: string
+          stage?: number
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "answer_events_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       star_events: {
         Row: {
           created_at: string
@@ -63,6 +96,25 @@ export type Database = {
         }
         Relationships: []
       }
+      teacher_login_attempts: {
+        Row: {
+          created_at: string
+          id: string
+          ip_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          ip_hash: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          ip_hash?: string
+        }
+        Relationships: []
+      }
       visits: {
         Row: {
           created_at: string
@@ -90,12 +142,56 @@ export type Database = {
           },
         ]
       }
+      weekly_summaries: {
+        Row: {
+          content: string
+          generated_at: string
+          period_end: string
+          period_start: string
+          status: string
+          totals: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          content?: string
+          generated_at?: string
+          period_end: string
+          period_start: string
+          status?: string
+          totals?: NonNullable<Json>
+        }
+        Update: {
+          content?: string
+          generated_at?: string
+          period_end?: string
+          period_start?: string
+          status?: string
+          totals?: NonNullable<Json>
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      reserve_weekly_summary: {
+        Args: {
+          end_date: string
+          regenerate?: boolean
+          snapshot: Json
+          start_date: string
+        }
+        Returns: boolean
+      }
+      student_progress_summary: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      weekly_learning_totals: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
     }
     Enums: {
       [_ in never]: never

@@ -8,6 +8,20 @@
       "when": 1796176184057,
       "tag": "0000_student_progress",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796263711247,
+      "tag": "0001_student_assessments_and_dashboard",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796263911083,
+      "tag": "0002_weekly_teacher_summaries",
+      "breakpoints": true
     }
   ]
 }

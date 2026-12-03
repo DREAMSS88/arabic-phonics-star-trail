@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import confetti from "canvas-confetti";
 import { initVoices, speak, playSuccess, playTryAgain, playPop } from "@/lib/audio";
-import { useStars } from "@/lib/stars";
+import { useStars, useRecordWrong } from "@/lib/stars";
 import { StarCounter } from "@/components/StarCounter";
 
 export const Route = createFileRoute("/stage-2")({
@@ -85,6 +85,7 @@ function pick() {
 function Quiz({ onCorrect }: { onCorrect: () => void }) {
   const [r, setR] = useState<ReturnType<typeof pick> | null>(null);
   const [wrong, setWrong] = useState<string[]>([]);
+  const recordWrong = useRecordWrong();
   const [shake, setShake] = useState<string | null>(null);
   const [won, setWon] = useState(false);
   useEffect(() => { setR(pick()); }, []);
@@ -97,7 +98,7 @@ function Quiz({ onCorrect }: { onCorrect: () => void }) {
       confetti({ particleCount: 160, spread: 100, origin: { y: 0.6 } });
       setTimeout(next, 2000);
     } else {
-      setWrong((w) => [...w, v]); setShake(v); playTryAgain(); setTimeout(() => setShake(null), 500);
+      setWrong((w) => [...w, v]); setShake(v); playTryAgain(); recordWrong(); setTimeout(() => setShake(null), 500);
     }
   };
   const shown = r.t.w.replace(r.t.v, won ? r.t.v : "_");

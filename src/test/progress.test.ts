@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { levelFor, completedStages, starsPerVisit, stageFromPath } from "@/lib/progress";
+import { levelFor, completedStages, starsPerVisit, stageFromPath, accuracyLevel } from "@/lib/progress";
 describe("progress rules", () => {
   it("levels by stars", () => {
     expect(levelFor(0).name).toBe("مبتدئ");
@@ -14,6 +14,8 @@ describe("progress rules", () => {
     expect(starsPerVisit(10, 4)).toBe(2.5);
     expect(starsPerVisit(3, 0)).toBe(0);
   });
+  it("requires ten answers before assessment", () => { expect(accuracyLevel(9, 9)).toBe("بانتظار التقييم"); });
+  it("assesses accuracy rather than rewards", () => { expect(accuracyLevel(10, 8)).toBe("متقدّم"); expect(accuracyLevel(10, 6)).toBe("نامٍ"); expect(accuracyLevel(10, 5)).toBe("بحاجة إلى تدريب"); });
   it("stage from path", () => {
     expect(stageFromPath("/stage-12")).toBe(12);
     expect(stageFromPath("/")).toBe(0);

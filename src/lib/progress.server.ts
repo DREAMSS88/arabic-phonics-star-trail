@@ -1,26 +1,26 @@
 import { createHash, timingSafeEqual } from "node:crypto";
-import { useSession } from "@tanstack/react-start/server";
+import { setResponseHeader, useSession } from "@tanstack/react-start/server";
 
 export function sessionConfig() {
+  const password = process.env["SESSION_SECRET"];
+  if (!password) throw new Error("تعذّر إعداد الدخول");
+  setResponseHeader("Cache-Control", "private, no-store");
   return {
-    password: process.env["SESSION_SECRET"]!,
-    name: "teacher-gate",
-    maxAge: 60 * 60 * 24 * 30,
+    password, name: "psb-session", maxAge: 60 * 60 * 24 * 7,
     cookie: { httpOnly: true, secure: true, sameSite: "none" as const, path: "/" },
   };
 }
-export type TeacherSession = { teacher?: boolean };
-
+export type AppSession = { teacher?: boolean; studentId?: string };
 export function passwordMatches(input: string, expected: string) {
-  const a = createHash("sha256").update(input, "utf8").digest();
-  const b = createHash("sha256").update(expected, "utf8").digest();
-  return timingSafeEqual(a, b);
+  return timingSafeEqual(createHash("sha256").update(input).digest(), createHash("sha256").update(expected).digest());
 }
-
-export async function isTeacher() {
-  const s = await useSession<TeacherSession>(sessionConfig());
-  return !!s.data.teacher;
-}
+export async function appSession() { return useSession<AppSession>(sessionConfig()); }
 export async function requireTeacher() {
-  if (!(await isTeacher())) throw new Error("غير مصرح");
+  const session = await appSession();
+  if (session.data.teacher !== true) throw new Error("سجّلي الدخول أولاً");
+}
+export async function requireStudent() {
+  const session = await appSession();
+  if (!session.data.studentId) throw new Error("اختر اسمك أولاً");
+  return session.data.studentId;
 }

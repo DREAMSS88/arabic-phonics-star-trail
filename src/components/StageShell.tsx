@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import confetti from "canvas-confetti";
 import { initVoices, speak, playSuccess, playTryAgain, playPop } from "@/lib/audio";
-import { useStars } from "@/lib/stars";
+import { useStars, useRecordWrong } from "@/lib/stars";
 import { StarCounter } from "@/components/StarCounter";
 
 export function StageShell({ title, learn, quiz }: { title: string; learn: ReactNode; quiz: (onCorrect: () => void) => ReactNode }) {
@@ -34,6 +34,7 @@ export type Round = { say: string; prompt: ReactNode; answer: string; options: {
 export function ChoiceQuiz({ instruction, makeRound, onCorrect }: { instruction: string; makeRound: () => Round; onCorrect: () => void }) {
   const [r, setR] = useState<Round | null>(null);
   const [wrong, setWrong] = useState<string[]>([]);
+  const recordWrong = useRecordWrong();
   const [shake, setShake] = useState<string | null>(null);
   const [won, setWon] = useState(false);
   useEffect(() => { setR(makeRound()); }, [makeRound]);
@@ -45,7 +46,7 @@ export function ChoiceQuiz({ instruction, makeRound, onCorrect }: { instruction:
       setWon(true); playSuccess(); onCorrect();
       confetti({ particleCount: 160, spread: 100, origin: { y: 0.6 } });
       setTimeout(next, 2000);
-    } else { setWrong((w) => [...w, k]); setShake(k); playTryAgain(); setTimeout(() => setShake(null), 500); }
+    } else { setWrong((w) => [...w, k]); setShake(k); playTryAgain(); recordWrong(); setTimeout(() => setShake(null), 500); }
   };
   return (
     <section className="mx-auto max-w-3xl text-center">
