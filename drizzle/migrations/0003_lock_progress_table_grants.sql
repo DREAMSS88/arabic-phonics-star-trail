@@ -1,0 +1,2 @@
+REVOKE ALL ON public.students, public.star_events, public.visits, public.answer_events, public.teacher_login_attempts, public.weekly_summaries FROM anon, authenticated;
+GRANT ALL ON public.students, public.star_events, public.visits, public.answer_events, public.teacher_login_attempts, public.weekly_summaries TO service_role;

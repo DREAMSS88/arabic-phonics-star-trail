@@ -22,6 +22,13 @@
       "when": 1796263911083,
       "tag": "0002_weekly_teacher_summaries",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796361788288,
+      "tag": "0003_lock_progress_table_grants",
+      "breakpoints": true
     }
   ]
 }

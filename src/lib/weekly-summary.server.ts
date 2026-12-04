@@ -35,7 +35,7 @@ export async function streamWeeklySummary(request: Request) {
         for await (const event of response) {
           if (event.type === "response.output_text.delta") { text += event.delta; send({ type: "delta", text: event.delta }); }
           if (event.type === "response.completed") completed = true;
-          if (event.type === "response.failed" || event.type === "response.incomplete" || event.type === "response.refusal.done") throw new Error("لم يكتمل الملخص");
+          if (event.type === "response.incomplete" || event.type === "response.refusal.done") throw new Error("لم يكتمل الملخص");
         }
         if (!completed || !text.trim()) throw new Error("لم يكتمل الملخص");
         const { error: saveError } = await db.from("weekly_summaries").update({ content: text, status: "ready", generated_at: new Date().toISOString() }).eq("period_end", period.end);

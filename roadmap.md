@@ -8,7 +8,7 @@
 - [x] Add Stage 11 sentence-order and yes/no question explanations with word-order and short-answer exercises; test and verify rewards.
 - [x] Add Stage 12 Story Time with spoken stories and comprehension quiz.
 
-- [ ] Add secure teacher password entry and student name selector.
-- [ ] Track student stars, answers, visits, and learning changes in the teacher dashboard.
-- [ ] Test protected access, student selection, quiz tracking, and dashboard readback.
-- [ ] Add an Arabic AI Gateway weekly summary of student progress and stars inside the teacher dashboard.
+- [x] Add secure teacher password entry and student name selector.
+- [x] Track student stars, answers, visits, and learning changes in the teacher dashboard.
+- [x] Test protected access, student selection, quiz tracking, and dashboard readback.
+- [x] Add an Arabic AI Gateway weekly summary of student progress and stars inside the teacher dashboard.

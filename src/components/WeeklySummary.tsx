@@ -49,7 +49,7 @@ export function WeeklySummary() {
     </div>
     <div aria-live="polite" className="mt-5 whitespace-pre-wrap text-base leading-8">{text || report?.content || (report?.status === "generating" ? "يجري إعداد الملخص…" : "لا يوجد ملخص محفوظ لهذا الأسبوع.")}</div>
     {error && <p role="alert" className="mt-3 text-destructive">{error}</p>}
-    {report?.status === "ready" && <p className="mt-3 text-xs text-muted-foreground">حُفظ في {new Date(report.generated_at).toLocaleString("ar")}</p>}
+    {report?.status === "ready" && <p className="mt-3 text-xs text-muted-foreground">حُفظ في <span dir="ltr">{new Date(report.generated_at).toISOString().slice(0, 16).replace("T", " ")} UTC</span></p>}
     <p className="mt-4 text-xs text-muted-foreground">صياغة AI Gateway من أعداد الصف فقط، دون إرسال أسماء الطلاب. الصياغة الجديدة تستهلك رصيد الذكاء الاصطناعي؛ قراءة الملخص المحفوظ لا تعيد توليده.</p>
   </section>;
 }
