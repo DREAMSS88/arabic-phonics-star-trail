@@ -12,6 +12,8 @@ export const Route = createFileRoute("/stage-12")({
     { name: "description", content: "قصص قصيرة مسموعة ومترجمة مع أسئلة فهم ونجوم." },
     { property: "og:title", content: "وقت القصة — Phonics Star Builder" },
     { property: "og:description", content: "قصص قصيرة مسموعة مع أسئلة فهم للأطفال." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
   ] }),
   component: () => <StageShell title="المرحلة 12: وقت القصة" learn={<Learn />} quiz={(add) => <Quiz onCorrect={add} />} />,
 });

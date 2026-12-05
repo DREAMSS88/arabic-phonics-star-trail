@@ -41,3 +41,4 @@ use the editor.
 - Store quiz outcomes, stars, and visits as events and aggregate in SQL; assessment levels use answer accuracy, not rewards or visit counts, to avoid claiming that engagement proves learning.
 - Name-only student selection is a classroom convenience, not verified identity; expose only roster display names publicly and scope student writes to the selected server session.
 - Generate weekly teacher narratives on explicit action through the Gateway SDK using anonymous aggregate totals; stream and save the result so reads do not repeat inference or expose student identities.
+- Keep teacher charts in a browser-safe presentation component using existing dashboard aggregates; never invent intermediate accuracy samples or change assessment rules for visualization.

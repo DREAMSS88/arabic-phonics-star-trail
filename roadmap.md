@@ -12,3 +12,5 @@
 - [x] Track student stars, answers, visits, and learning changes in the teacher dashboard.
 - [x] Test protected access, student selection, quiz tracking, and dashboard readback.
 - [x] Add an Arabic AI Gateway weekly summary of student progress and stars inside the teacher dashboard.
+- [x] Refine the teacher dashboard with a level donut, daily activity columns, and an honest baseline/recent accuracy comparison.
+- [x] Verify authenticated empty dashboard and desktop/mobile layout; test populated charts and selection with browser-only fixtures because the real roster is empty.
