@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Phonics stages
+- Keep Stage 4 syllable rows and pronunciation hints in a browser-safe library so row exclusions and vowel sounds can be tested independently.
 - Keep Stage 8 word data and sound-family quiz selection in a browser-safe library, separate from its route, so equivalent sounds never become competing answers and the logic can be tested.
 - Keep Stage 9 GH word classification in a browser-safe library, separate from its route, so silent vs /f/ answers stay testable.
 - Keep Stage 10 sight-word data in src/lib/sight-words.ts so words are added in one place and quiz logic stays testable.

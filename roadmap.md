@@ -1,4 +1,5 @@
 # Tasks
+- [x] Remove the Stage 4 x syllables and correct the five vowel hints, including light-fatha u; verify table playback and tests.
 - [x] Add Stage 8 learning groups, Arabic rule, and sound quiz.
 - [x] Open Stage 8 from the roadmap and verify learning, quiz feedback, and rewards.
 - [x] Add Stage 9 GH examples, Arabic rule text, and quiz.
