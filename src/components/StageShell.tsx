@@ -5,9 +5,9 @@ import { initVoices, speak, playSuccess, playTryAgain, playPop } from "@/lib/aud
 import { useStars, useRecordWrong } from "@/lib/stars";
 import { StarCounter } from "@/components/StarCounter";
 
-export function StageShell({ title, learn, quiz }: { title: string; learn: ReactNode; quiz: (onCorrect: () => void) => ReactNode }) {
+export function StageShell({ title, learn, quiz }: { title: string; learn: ReactNode | ((onStoryReward: () => void) => ReactNode); quiz: (onCorrect: () => void) => ReactNode }) {
   const [mode, setMode] = useState<"learn" | "quiz">("learn");
-  const { stars, add } = useStars();
+  const { stars, add, addStoryReward } = useStars();
   useEffect(() => { initVoices(); }, []);
   return (
     <main dir="rtl" className="min-h-screen bg-sky px-4 pb-16">
@@ -24,7 +24,7 @@ export function StageShell({ title, learn, quiz }: { title: string; learn: React
           </button>
         ))}
       </div>
-      {mode === "learn" ? learn : quiz(add)}
+      {mode === "learn" ? (typeof learn === "function" ? learn(addStoryReward) : learn) : quiz(add)}
     </main>
   );
 }

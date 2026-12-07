@@ -75,7 +75,14 @@
   --font-display: "Baloo 2", "Cairo", sans-serif;
   --font-sans: "Cairo", "Baloo 2", sans-serif;
   --shadow-pop: 0 6px 0 color-mix(in oklab, var(--foreground) 15%, transparent);
+  --shadow-karaoke: 0 0 0 4px color-mix(in oklab, var(--primary) 28%, transparent), 0 0 24px color-mix(in oklab, var(--star) 80%, transparent);
   --animate-shake: shake .45s ease-in-out;
+  --animate-karaoke: karaoke-glow .65s ease-in-out infinite alternate;
+  --animate-trophy-shake: trophy-shake .8s ease-in-out infinite;
+  --animate-mystery: mystery-pulse 1.4s ease-in-out infinite;
+  --animate-mini-celebration: mini-celebration .7s ease-in-out 2;
+  --animate-rocket-launch: rocket-launch 1.8s ease-in-out infinite;
+  --animate-block-bounce: block-bounce 2.4s ease-in-out infinite;
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -191,6 +198,15 @@
 
 @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-10px) rotate(-3deg)} 40%{transform:translateX(10px) rotate(3deg)} 60%{transform:translateX(-8px)} 80%{transform:translateX(8px)} }
 @keyframes pop-in { from{opacity:0;transform:scale(.6)} to{opacity:1;transform:scale(1)} }
+@keyframes karaoke-glow { from{transform:translateY(0) scale(1)} to{transform:translateY(-3px) scale(1.08)} }
+@keyframes trophy-shake { 0%,100%{transform:rotate(0) scale(1)} 20%{transform:rotate(-10deg) scale(1.08)} 40%{transform:rotate(10deg) scale(1.12)} 60%{transform:rotate(-7deg) scale(1.08)} 80%{transform:rotate(7deg) scale(1.1)} }
+@keyframes mystery-pulse { 0%,100%{transform:scale(1) rotate(-2deg)} 50%{transform:scale(1.1) rotate(2deg)} }
+@keyframes mini-celebration { 0%{transform:translateY(15px) scale(.5);opacity:0} 60%{transform:translateY(-10px) scale(1.2);opacity:1} 100%{transform:translateY(0) scale(1);opacity:1} }
+@keyframes rocket-launch { 0%{transform:translate(0,20px) rotate(-35deg);opacity:0} 20%{opacity:1} 100%{transform:translate(90px,-100px) rotate(-35deg);opacity:0} }
+@keyframes block-bounce { 0%,100%{transform:translateY(0) rotate(-1deg)} 50%{transform:translateY(-6px) rotate(1deg)} }
+@media (prefers-reduced-motion: reduce) {
+  .animate-karaoke, .animate-trophy-shake, .animate-mystery, .animate-mini-celebration, .animate-rocket-launch, .animate-block-bounce { animation: none; }
+}
 body { font-family: var(--font-sans); }
 
 .teacher-dashboard { --primary: var(--dashboard-teal); --ring: var(--dashboard-teal); }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { getStudentStars, recordAnswer, recordVisit } from "./progress.functions";
+import { getStudentStars, recordAnswer, recordStoryReward, recordVisit } from "./progress.functions";
+import { STORY_TROPHY_STARS } from "./stories";
 import { stageFromPath } from "./progress";
 
 // Device-only stars remain available for guests, never merged into a student.
@@ -23,6 +24,7 @@ export function useStars() {
   const read = useServerFn(getStudentStars);
   const save = useServerFn(recordAnswer);
   const visit = useServerFn(recordVisit);
+  const storyReward = useServerFn(recordStoryReward);
   useEffect(() => {
     let alive = true;
     const refresh = () => { void read().then((r) => {
@@ -52,5 +54,16 @@ export function useStars() {
       window.dispatchEvent(new Event("psb-save-error"));
     });
   };
-  return { stars, add };
+  const addStoryReward = () => {
+    if (sessionStorage.getItem(ACTIVE) !== "yes") {
+      setStars((n) => { localStorage.setItem(KEY, String(n + STORY_TROPHY_STARS)); return n + STORY_TROPHY_STARS; });
+      return;
+    }
+    setStars((n) => n + STORY_TROPHY_STARS);
+    void storyReward().catch(() => {
+      setStars((n) => Math.max(0, n - STORY_TROPHY_STARS));
+      window.dispatchEvent(new Event("psb-save-error"));
+    });
+  };
+  return { stars, add, addStoryReward };
 }

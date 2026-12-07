@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { accuracyLevel, completedStages, starsPerVisit } from "./progress";
+import { STORY_TROPHY_STARS } from "./stories";
 
 export const listStudents = createServerFn({ method: "GET" }).handler(async () => {
   const { setResponseHeader } = await import("@tanstack/react-start/server");
@@ -61,6 +62,16 @@ export const recordAnswer = createServerFn({ method: "POST" })
     }
     return { ok: true };
   });
+// Trophy stars are rewards only: never insert answer_events or change assessment accuracy.
+export const recordStoryReward = createServerFn({ method: "POST" }).handler(async () => {
+  const { requireStudent } = await import("./progress.server");
+  const studentId = await requireStudent();
+  const { supabaseAdmin: db } = await import("@/integrations/supabase/client.server");
+  const rows = Array.from({ length: STORY_TROPHY_STARS }, () => ({ student_id: studentId, stage: 12 }));
+  const { error } = await db.from("star_events").insert(rows);
+  if (error) throw new Error("تعذّر حفظ نجوم القصة");
+  return { ok: true };
+});
 export const recordVisit = createServerFn({ method: "POST" }).handler(async () => {
   const { requireStudent } = await import("./progress.server");
   const studentId = await requireStudent();

@@ -1,4 +1,7 @@
 # Tasks
+- [ ] Upgrade Story Time with karaoke words, tappable phonics, mystery blanks, and a three-star trophy finale.
+- [ ] Upgrade Stage 11 with drag/tap magnetic word blocks, punctuation finales, hints, and rocket celebrations.
+- [ ] Test the new learning rules and verify both complete interactions on desktop and mobile.
 - [x] Remove the Stage 4 x syllables and correct the five vowel hints, including light-fatha u; verify table playback and tests.
 - [x] Add Stage 8 learning groups, Arabic rule, and sound quiz.
 - [x] Open Stage 8 from the roadmap and verify learning, quiz feedback, and rewards.

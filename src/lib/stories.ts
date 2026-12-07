@@ -1,20 +1,39 @@
 export type StoryQuestion = { q: string; qArabic: string; answer: string; options: string[] };
-export type Story = { id: string; title: string; titleArabic: string; emoji: string; lines: { en: string; ar: string }[]; questions: StoryQuestion[] };
+export type StoryChoice = { word: string; emoji: string };
+export type StoryBlank = { answer: string; choices: [StoryChoice, StoryChoice]; animation: string };
+export type StoryLine = { en: string; ar: string; blank: StoryBlank };
+export type Story = { id: string; title: string; titleArabic: string; emoji: string; lines: StoryLine[]; questions: StoryQuestion[] };
+export const STORY_TROPHY_STARS = 3;
 export const STORIES: Story[] = [
   { id: "cat", title: "The Cat and the Hat", titleArabic: "القطة والقبعة", emoji: "🐱",
-    lines: [{ en: "I see a cat.", ar: "أرى قطة." }, { en: "The cat is on a mat.", ar: "القطة على السجادة." }, { en: "The cat has a red hat.", ar: "لدى القطة قبعة حمراء." }, { en: "The cat is happy.", ar: "القطة سعيدة." }],
+    lines: [
+      { en: "I see a cat.", ar: "أرى قطة.", blank: { answer: "cat", animation: "🐱💨", choices: [{ word: "cat", emoji: "🐱" }, { word: "dog", emoji: "🐶" }] } },
+      { en: "The cat is on a mat.", ar: "القطة على السجادة.", blank: { answer: "mat", animation: "🐱🟦", choices: [{ word: "hat", emoji: "🎩" }, { word: "mat", emoji: "🟦" }] } },
+      { en: "The cat has a red hat.", ar: "لدى القطة قبعة حمراء.", blank: { answer: "hat", animation: "🎩✨", choices: [{ word: "hat", emoji: "🎩" }, { word: "map", emoji: "🗺️" }] } },
+      { en: "The cat is happy.", ar: "القطة سعيدة.", blank: { answer: "happy", animation: "😊🌟", choices: [{ word: "sad", emoji: "😢" }, { word: "happy", emoji: "😊" }] } },
+    ],
     questions: [
       { q: "Where is the cat?", qArabic: "أين القطة؟", answer: "On a mat.", options: ["On a mat.", "In a box.", "On a bed."] },
       { q: "Is the hat red?", qArabic: "هل القبعة حمراء؟", answer: "Yes, it is.", options: ["Yes, it is.", "No, it isn't."] },
     ] },
   { id: "boat", title: "A Boat Trip", titleArabic: "رحلة بالقارب", emoji: "⛵",
-    lines: [{ en: "We go on a boat.", ar: "نذهب في قارب." }, { en: "The sea is blue.", ar: "البحر أزرق." }, { en: "We see a big fish.", ar: "نرى سمكة كبيرة." }, { en: "We like the trip.", ar: "نحب الرحلة." }],
+    lines: [
+      { en: "We go on a boat.", ar: "نذهب في قارب.", blank: { answer: "boat", animation: "⛵🌊", choices: [{ word: "boat", emoji: "⛵" }, { word: "car", emoji: "🚗" }] } },
+      { en: "The sea is blue.", ar: "البحر أزرق.", blank: { answer: "sea", animation: "🌊✨", choices: [{ word: "sky", emoji: "🌌" }, { word: "sea", emoji: "🌊" }] } },
+      { en: "We see a big fish.", ar: "نرى سمكة كبيرة.", blank: { answer: "fish", animation: "🐟💦", choices: [{ word: "fish", emoji: "🐟" }, { word: "bird", emoji: "🐦" }] } },
+      { en: "We like the trip.", ar: "نحب الرحلة.", blank: { answer: "trip", animation: "🧭🚀", choices: [{ word: "nap", emoji: "😴" }, { word: "trip", emoji: "🧭" }] } },
+    ],
     questions: [
       { q: "What color is the sea?", qArabic: "ما لون البحر؟", answer: "Blue.", options: ["Blue.", "Green.", "Red."] },
       { q: "Do they see a fish?", qArabic: "هل يرون سمكة؟", answer: "Yes, they do.", options: ["Yes, they do.", "No, they don't."] },
     ] },
   { id: "night", title: "Good Night", titleArabic: "تصبح على خير", emoji: "🌙",
-    lines: [{ en: "It is night.", ar: "إنه الليل." }, { en: "The moon is bright.", ar: "القمر ساطع." }, { en: "Sam reads a book.", ar: "سام يقرأ كتابًا." }, { en: "He turns off the light.", ar: "يطفئ الضوء." }],
+    lines: [
+      { en: "It is night.", ar: "إنه الليل.", blank: { answer: "night", animation: "🌙✨", choices: [{ word: "night", emoji: "🌙" }, { word: "day", emoji: "☀️" }] } },
+      { en: "The moon is bright.", ar: "القمر ساطع.", blank: { answer: "moon", animation: "🌕💫", choices: [{ word: "sun", emoji: "☀️" }, { word: "moon", emoji: "🌙" }] } },
+      { en: "Sam reads a book.", ar: "سام يقرأ كتابًا.", blank: { answer: "book", animation: "📖✨", choices: [{ word: "book", emoji: "📖" }, { word: "map", emoji: "🗺️" }] } },
+      { en: "He turns off the light.", ar: "يطفئ الضوء.", blank: { answer: "light", animation: "💡🌙", choices: [{ word: "star", emoji: "⭐" }, { word: "light", emoji: "💡" }] } },
+    ],
     questions: [
       { q: "What does Sam read?", qArabic: "ماذا يقرأ سام؟", answer: "A book.", options: ["A book.", "A letter.", "A map."] },
       { q: "Is the moon bright?", qArabic: "هل القمر ساطع؟", answer: "Yes, it is.", options: ["Yes, it is.", "No, it isn't."] },
@@ -26,6 +45,14 @@ export function pickQuestion(prev: number, random = Math.random) {
   let i = prev;
   while (i === prev) i = Math.floor(random() * ALL_QUESTIONS.length);
   return i;
+}
+export const storyText = (story: Story) => story.lines.map((line) => line.en).join(" ");
+/** Locate the spoken word from a Web Speech boundary character offset. */
+export function wordIndexAt(text: string, charIndex: number) {
+  const words = [...text.matchAll(/\S+/g)];
+  let found = -1;
+  words.forEach((match, index) => { if ((match.index ?? 0) <= charIndex) found = index; });
+  return words.length ? Math.max(0, found) : -1;
 }
 
 export type Pyramid = { sentence: string; arabic: string; emoji: string };

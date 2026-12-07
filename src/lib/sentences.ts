@@ -19,3 +19,9 @@ export function wordBank(example: SentenceExample, question: boolean) {
   const words = sentenceWords(question ? example.question : example.sentence);
   return question && example.distractor ? [...words, example.distractor] : words;
 }
+export function punctuationFor(target: string): "." | "?" {
+  return target.trim().endsWith("?") ? "?" : ".";
+}
+export function isNextWordCorrect(word: string, placedCount: number, target: string) {
+  return sentenceWords(target)[placedCount]?.toLowerCase() === word.toLowerCase();
+}
